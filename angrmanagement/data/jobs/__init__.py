@@ -15,8 +15,10 @@ from .dependency_analysis import DependencyAnalysisJob
 from .flirt_signature_recognition import FlirtAnalysisConfiguration, FlirtSignatureRecognitionJob
 from .job import Job
 from .prototype_finding import PrototypeFindingJob
+from .rust_symbol_recovery import RustSymbolRecoveryJob
 from .simgr_explore import SimgrExploreJob
 from .simgr_step import SimgrStepJob
+from .typedb_loader import TypeDBLoaderJob
 from .variable_recovery import VariableRecoveryConfiguration, VariableRecoveryJob
 from .vfg_generation import VFGGenerationJob
 
@@ -38,8 +40,10 @@ __all__ = [
     "FlirtSignatureRecognitionJob",
     "Job",
     "PrototypeFindingJob",
+    "RustSymbolRecoveryJob",
     "SimgrExploreJob",
     "SimgrStepJob",
+    "TypeDBLoaderJob",
     "VariableRecoveryConfiguration",
     "VariableRecoveryJob",
     "VFGGenerationJob",

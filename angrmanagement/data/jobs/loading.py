@@ -80,12 +80,13 @@ class LoadBinaryJob(InstanceJob):
             return
 
         engine = None
-        if hasattr(new_load_options["arch"], "pcode_arch"):
+        arch = new_load_options["arch"]
+        if hasattr(arch, "pcode_arch") and not hasattr(arch, "vex_arch"):
             engine = angr.engines.UberEnginePcode
 
         self.load_options.update(new_load_options)
 
-        proj = angr.Project(self.fname, load_options=self.load_options, engine=engine, simos=simos)
+        proj = angr.Project(self.fname, load_options=self.load_options, engine=engine, simos=simos, is_rust_binary=True)
         ctx.set_progress(95)
 
         def callback() -> None:
